@@ -1,0 +1,105 @@
+{
+  "name": "jira-vscode-plugin",
+  "displayName": "Jira Integration",
+  "description": "VS Code extension: Jira OAuth sign-in, user issues, sprints, backlog and health views with PKCE support.",
+  "icon": "resources/jira.png",
+  "categories": ["Other", "Issue Tracking"],
+  "repository": { "type": "git", "url": "https://github.com/your-org/jira-vscode-plugin.git" },
+  "homepage": "https://github.com/your-org/jira-vscode-plugin#readme",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "publisher": "your-publisher",
+  "license": "MIT",
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onCommand:jira.signIn",
+    "onView:jiraIssuesView",
+    "onView:jiraSprintsView",
+    "onView:jiraBacklogView"
+  ],
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "tsc -p tsconfig.build.json",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run build",
+    "test": "mocha --recursive -r ts-node/register test/**/*.test.ts",
+    "lint": "eslint . --ext .ts"
+  },
+  "devDependencies": {
+    "@types/chai": "^5.2.3",
+    "@types/express": "^5.0.5",
+    "@types/mocha": "^10.0.0",
+    "@types/node": "^18.0.0",
+    "@types/sinon": "^10.0.0",
+    "@types/vscode": "^1.75.0",
+    "@vscode/vsce": "^2.22.0",
+    "chai": "^6.2.1",
+    "mocha": "^10.0.0",
+    "nock": "^13.5.0",
+    "sinon": "^15.0.0",
+    "ts-node": "^10.0.0",
+    "typescript": "^5.1.0"
+  },
+  "dependencies": {
+    "axios": "^1.4.0",
+    "express": "^4.18.2",
+    "open": "^8.4.0"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "jira.signIn",
+        "title": "Jira: Sign In"
+      },
+      {
+        "command": "jira.signOut",
+        "title": "Jira: Sign Out"
+      },
+      {
+        "command": "jira.refresh",
+        "title": "Jira: Refresh"
+      }
+      ,
+      { "command": "jira.openIssueInBrowser", "title": "Open Issue" },
+      { "command": "jira.commentIssue", "title": "Comment on issue" },
+      { "command": "jira.transitionIssue", "title": "Transition issue" },
+      { "command": "jira.configureBoard", "title": "Configure board" }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "jira",
+          "title": "Jira",
+          "icon": "./resources/jira.svg"
+        }
+      ]
+    },
+    "views": {
+      "jira": [
+        { "id": "jiraIssuesView", "name": "My Issues" },
+        { "id": "jiraSprintsView", "name": "Sprints" },
+        { "id": "jiraBacklogView", "name": "Upcoming / Backlog" }
+      ]
+    },
+    "menus": {
+      "view/item/context": [
+        { "command": "jira.openIssueInBrowser", "when": "view == jiraIssuesView", "group": "navigation" },
+        { "command": "jira.transitionIssue", "when": "view == jiraIssuesView", "group": "inline" }
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "title": "Jira Integration",
+      "properties": {
+        "jira.baseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Your Jira instance URL (e.g., https://your-company.atlassian.net)",
+          "order": 1
+        }
+      }
+    }
+  }
+}
